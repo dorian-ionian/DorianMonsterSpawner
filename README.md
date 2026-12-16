@@ -9,6 +9,7 @@ UT2004 mutator that spawns monsters from a weighted table at random path nodes.
 - `SpawnDelay`: seconds between spawns (0 disables spawning)
 - `MaxMonsters`: maximum monsters alive at once
 - `MonsterTable`: one line per monster
+- `bShowMonsterClass`: when True (default), draws each spawned monster's full `package.classname` above its head
 
 ```
 MonsterTable=(MonsterName="SkaarjPupae",MonsterClass=class'SkaarjPupae',Chance=1)

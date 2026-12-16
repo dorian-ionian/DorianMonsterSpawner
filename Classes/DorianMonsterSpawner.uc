@@ -21,6 +21,7 @@ struct MonsterEntry
 var config float SpawnDelay;                // seconds between spawns, 0 disables
 var config int MaxMonsters;                 // maximum monsters alive at once
 var config array<MonsterEntry> MonsterTable;
+var config bool bShowMonsterClass;          // draws each monster's package.class name above it
 
 var array<PathNode> PathNodes;
 var array<Pawn> Spawned;
@@ -108,7 +109,22 @@ function SpawnRandomMonster()
     }
 
     if (P != None)
+    {
         Spawned[Spawned.Length] = P;
+        if (bShowMonsterClass)
+            AddClassLabel(P);
+    }
+}
+
+//-----------------------------------------------------------------------------
+function AddClassLabel(Pawn P)
+{
+    local DorianMonsterLabelInv Label;
+
+    Label = Spawn(class'DorianMonsterLabelInv');
+    Label.MyMonster = P;
+    Label.ClassLabel = string(P.Class);
+    Label.GiveTo(P);
 }
 
 defaultproperties
@@ -118,5 +134,6 @@ defaultproperties
     Description="Spawns monsters from a configurable weighted table at random path nodes."
     SpawnDelay=10.0
     MaxMonsters=10
+    bShowMonsterClass=True
     bAddToServerPackages=True
 }
